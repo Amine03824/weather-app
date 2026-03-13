@@ -1,4 +1,5 @@
 # 🌦️ Application Météo - Réseau de Transports Français
+🌐 [**VOIR LE SITE EN LIVE**](https://meteo-transports.vercel.app/)
 
 Ce projet a été réalisé dans le cadre de la sélection pour le parcours **Concepteur Développeur d'Applications (spécialité DevOps)** chez Simplon. L'objectif était d'adapter une application météo existante pour un usage sur des bornes d'information dans les transports en commun.
 
