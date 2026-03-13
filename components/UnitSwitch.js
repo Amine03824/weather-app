@@ -5,19 +5,19 @@ export const UnitSwitch = ({ onClick, unitSystem }) => {
     <div className={styles.wrapper}>
       <p
         className={`${styles.switch} ${
-          unitSystem == "metric" ? styles.active : styles.inactive
+          unitSystem == "métrique" ? styles.active : styles.inactive
         }`}
         onClick={onClick}
       >
-        Metric System
+        Système Métrique
       </p>
       <p
         className={`${styles.switch} ${
-          unitSystem == "metric" ? styles.inactive : styles.active
+          unitSystem == "métrique" ? styles.inactive : styles.active
         }`}
         onClick={onClick}
       >
-        Imperial System
+        Système Impérial
       </p>
     </div>
   );

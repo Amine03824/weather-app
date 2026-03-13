@@ -1,47 +1,29 @@
-# Weather App
+# 🌦️ Application Météo - Réseau de Transports Français
 
-Check the current weather on any city on the planet. Switch between metric and imperial units.
+Ce projet a été réalisé dans le cadre de la sélection pour le parcours **Concepteur Développeur d'Applications (spécialité DevOps)** chez Simplon. L'objectif était d'adapter une application météo existante pour un usage sur des bornes d'information dans les transports en commun.
 
-![Alt img](https://images.ctfassets.net/zlsyc9paq6sa/3uBrJ07WSM40FpolgjInHY/7d886cb4187b52194bf9b63c183a1d3a/1627637330_x.gif)
+## 🛠️ Améliorations et Choix Techniques
 
-## Features
+### 1. Adaptation de la source de données (Backend)
+Le projet utilise désormais l'API **Open-Meteo**. Toute la logique est dans la route API (`/pages/api/data.js`) suivant le **Design Pattern "Adapter"** :
+- **Mapping des codes météo** : Création d'un dictionnaire de correspondance pour traduire les codes météo en descriptions françaises et icônes SVG.
+- **Indicateur Jour/Nuit** : Gestion dynamique des icônes (`d` pour le jour, `n` pour la nuit) via la propriété `is_day`.
+- **Unités & Contraintes** : Configuration de l'appel API pour recevoir le vent en **m/s** car par défaut en **km/s**.
 
-1. User's ability to search cities
+**Point clé :** Cette approche a permis de migrer l'API sans modifier (hormis la langue avec mon big ctrl+F) les services existants (`converters.js`, `helpers.js`), garantissant ainsi la stabilité du code.
 
-2. Current local time and date
+### 2. Évolutions de l'Interface (Frontend)
+- **Localisation complète** : Traduction de l'intégralité des composants en français (Ressenti, Vitesse du vent, Humidité, etc.) pour s'adapter aux usagers.
+- **Mode Station Fixe** : Suppression du moteur de recherche conformément au brief. La ville est maintenant affichée via le fichier `config.json`.
 
-3. Temperatures and humidity
+- **Rafraîchissement automatique** : Implémentation d'un cycle de mise à jour toutes les heures via un `setInterval` avec gestion du nettoyage (cleanup) dans le hook `useEffect`.
 
-4. Wind speed and direction
-
-5. Sunrise and sunset times
-
-6. Metric vs Imperial system
-
-7. Error handling and loading info
-
-## Installation
-
-1. `git clone https://github.com/madzadev/weather-app.git`
-
-2. `cd weather-app`
-
-3. `npm install`
-
-4. Log-in to [Openweathermap.com](https://openweathermap.org/)
-
-5. Create an API key
-
-6. `cp .env.example .env.local`
-
-7. Paste API key for `OPENWEATHER_API_KEY`
-
-8. `npm run dev`
-
-## Contributions
-
-Any feature requests and pull requests are welcome!
-
-## License
-
-The project is under [MIT license](https://choosealicense.com/licenses/mit/).
+## ⚙️ Configuration
+La ville affichée est configurable dans le fichier `config.json` à la racine :
+```json
+{
+  "cityName": "Montreuil",
+  "countryCode": "FR",
+  "latitude": 48.866669,
+  "longitude": 2.43333
+}

@@ -23,17 +23,17 @@ export const MainCard = ({
         alt="weatherIcon"
       />
       <h1 className={styles.temperature}>
-        {unitSystem == "metric"
+        {unitSystem == "métrique"
           ? Math.round(weatherData.main.temp)
           : Math.round(ctoF(weatherData.main.temp))}
-        °{unitSystem == "metric" ? "C" : "F"}
+        °{unitSystem == "métrique" ? "C" : "F"}
       </h1>
       <p>
-        Feels like{" "}
-        {unitSystem == "metric"
+        Ressenti{" "}
+        {unitSystem == "métrique"
           ? Math.round(weatherData.main.feels_like)
           : Math.round(ctoF(weatherData.main.feels_like))}
-        °{unitSystem == "metric" ? "C" : "F"}
+        °{unitSystem == "métrique" ? "C" : "F"}
       </p>
     </div>
   );

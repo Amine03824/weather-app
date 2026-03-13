@@ -7,15 +7,12 @@ import { DateAndTime } from "../components/DateAndTime";
 import { MetricsBox } from "../components/MetricsBox";
 import { UnitSwitch } from "../components/UnitSwitch";
 import { LoadingScreen } from "../components/LoadingScreen";
-import { ErrorScreen } from "../components/ErrorScreen";
 
 import styles from "../styles/Home.module.css";
 
 export const App = () => {
-  const [cityInput, setCityInput] = useState("Riga");
-  const [triggerFetch, setTriggerFetch] = useState(true);
   const [weatherData, setWeatherData] = useState();
-  const [unitSystem, setUnitSystem] = useState("metric");
+  const [unitSystem, setUnitSystem] = useState("métrique");
 
   useEffect(() => {
     const getData = async () => {
@@ -25,14 +22,14 @@ export const App = () => {
     };
     getData();
 
-    const interval = setInterval(getData, 3600000); // rafraîchir toutes les heures
+    const interval = setInterval(getData, 3600000); // rafraîchissement des données toutes les heures
     return () => clearInterval(interval);
   }, []);
 
   const changeSystem = () =>
-    unitSystem == "metric"
-      ? setUnitSystem("imperial")
-      : setUnitSystem("metric");
+    unitSystem == "métrique"
+      ? setUnitSystem("impérial")
+      : setUnitSystem("métrique");
 
   return weatherData && !weatherData.message ? (
     <div className={styles.wrapper}>
